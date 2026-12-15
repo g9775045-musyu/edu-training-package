@@ -705,6 +705,11 @@
       throw new Error('붙여넣은 JSON 내용이 비어 있습니다.');
     }
 
+    // 실수로 2-1의 프롬프트 원문을 그대로 2-2에 붙여넣은 경우 친절하게 안내
+    if (text.indexOf('[프로그램 조건]') !== -1 || text.indexOf('[콘텐츠 풍부화 필수 기준]') !== -1 || text.indexOf('"선택지1", "선택지2"') !== -1) {
+      throw new Error('프롬프트 원문을 붙여넣으셨습니다! 복사한 프롬프트는 먼저 제미나이(gemini.google.com)나 ChatGPT에 붙여넣어 실행한 뒤, AI가 새로 만들어 준 결과(JSON)만 여기에 붙여넣어 주세요.');
+    }
+
     var fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
     if (fenceMatch && fenceMatch[1]) {
       text = fenceMatch[1].trim();
@@ -716,11 +721,14 @@
       }
     }
 
+    // AI가 가끔 출력하는 객체/배열 끝의 후행 쉼표(, } 또는 , ]) 자동 보정
+    text = text.replace(/,\s*([}\]])/g, '$1');
+
     var parsed;
     try {
       parsed = JSON.parse(text);
     } catch (e) {
-      throw new Error('JSON 문법이 올바르지 않습니다. AI 응답 전체(중괄호 { ... } 포함)를 다시 복사해 주세요.');
+      throw new Error('JSON 문법이 올바르지 않습니다. 제미나이/ChatGPT가 생성한 응답 전체(중괄호 { ... } 포함)를 다시 복사해 주세요.');
     }
 
     if (!parsed || typeof parsed !== 'object') {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>교직원 연수 패키지 빌더</title>
   <!-- 공통 스타일시트 연결 -->
-  <link rel="stylesheet" href="styles.css?v=20261115_6" />
+  <link rel="stylesheet" href="styles.css?v=20261215_7" />
   <!-- QRCode 생성 라이브러리 CDN (브라우저 내 순수 JS로 QR코드 Canvas/PNG 생성) -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 </head>
@@ -250,9 +250,9 @@
 
           <div class="gen-ai-step" style="margin-bottom: 0;">
             <div class="gen-ai-step-header">
-              <span><strong>2-2.</strong> AI가 만들어 준 JSON 결과를 여기에 붙여넣고 일괄 적용하세요.</span>
+              <span><strong>2-2.</strong> 제미나이/ChatGPT가 <strong>새로 만들어 준 결과(JSON)</strong>만 여기에 붙여넣고 일괄 적용하세요.</span>
             </div>
-            <textarea id="gen-ai-json-input" class="input-textarea gen-json-box" rows="5" placeholder="AI가 만들어 준 { &quot;slides&quot;: ..., &quot;script&quot;: ..., &quot;worksheet&quot;: ..., &quot;survey&quot;: ... } JSON 전체를 여기에 붙여넣으세요."></textarea>
+            <textarea id="gen-ai-json-input" class="input-textarea gen-json-box" rows="5" placeholder="프롬프트 원문이 아니라, AI(제미나이/ChatGPT)가 출력해 준 { &quot;slides&quot;: ..., &quot;script&quot;: ..., &quot;worksheet&quot;: ..., &quot;survey&quot;: ... } 결과를 붙여넣으세요."></textarea>
           </div>
 
           <div class="gen-panel-actions">
@@ -276,13 +276,13 @@
     4. generator.js : 주제·수준 맞춤 자동 생성 및 AI 프롬프트/JSON 연동
     5. modules/*.js : 4개 기능 모듈
   -->
-  <script defer src="js/store.js?v=20261115_6"></script>
-  <script defer src="js/shell.js?v=20261115_6"></script>
-  <script defer src="js/app.js?v=20261115_6"></script>
-  <script defer src="js/generator.js?v=20261115_6"></script>
-  <script defer src="js/modules/slides.js?v=20261115_6"></script>
-  <script defer src="js/modules/script.js?v=20261115_6"></script>
-  <script defer src="js/modules/worksheet.js?v=20261115_6"></script>
-  <script defer src="js/modules/survey.js?v=20261115_6"></script>
+  <script defer src="js/store.js?v=20261215_7"></script>
+  <script defer src="js/shell.js?v=20261215_7"></script>
+  <script defer src="js/app.js?v=20261215_7"></script>
+  <script defer src="js/generator.js?v=20261215_7"></script>
+  <script defer src="js/modules/slides.js?v=20261215_7"></script>
+  <script defer src="js/modules/script.js?v=20261215_7"></script>
+  <script defer src="js/modules/worksheet.js?v=20261215_7"></script>
+  <script defer src="js/modules/survey.js?v=20261215_7"></script>
 </body>
 </html>
