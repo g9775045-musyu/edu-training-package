@@ -47,6 +47,23 @@ GitHub에서 코드를 내려받은 뒤 별도 프로그램 설치 없이 바로
 
 ---
 
+## 다른 컴퓨터에서 이어서 수정하기
+
+### 1. 처음 한 번만 세팅 (새 컴퓨터)
+1. **Git 설치** ([git-scm.com](https://git-scm.com/downloads)) 또는 **GitHub Desktop** ([desktop.github.com](https://desktop.github.com/))을 설치합니다.
+2. 아래 주소로 저장소를 내려받습니다. (터미널에서 실행하거나 GitHub Desktop의 `Clone repository` 사용)
+   ```powershell
+   git clone https://github.com/g9775045-musyu/edu-training-package.git
+   ```
+3. *(권장)* `push`할 때마다 Vercel 사이트도 자동 배포되게 하려면, [Vercel 대시보드](https://vercel.com/dashboard) → `edu-training-package` → **`Settings` → `Git`**에서 `g9775045-musyu/edu-training-package` 저장소를 1회 연결(`Connect`)해 두세요.
+
+### 2. 매번 수정할 때 순서 (원클릭 배치 파일 사용)
+1. **작업 시작 전**: **`pull.bat`** 더블클릭 → 다른 컴퓨터에서 수정한 최신 코드 받기
+2. **코드 수정 & 확인**: 코드 수정 후 **`start.bat`** 더블클릭 → 브라우저에서 테스트
+3. **작업 완료 후**: **`push.bat`** 더블클릭 → 수정 메모 입력 후 엔터 → GitHub에 저장 완료!
+
+---
+
 ## 폴더 구조
 
 ```text
